@@ -1,180 +1,218 @@
-\# Text-to-SQL: Natural Language to SQL Query Generator
+# Text-to-SQL: Natural Language Database Querying with Local LLM
 
+Convert natural language questions into SQL queries using a locally running Large Language Model (LLM).
 
+This project uses **Ollama and Qwen3:4B** to understand user questions, generate SQLite queries, and retrieve database results through an interactive Streamlit interface.
 
-A Python-based project exploring how Large Language Models (LLMs) can bridge the gap between natural language and SQL databases.
+The application allows users to interact with relational databases without manually writing SQL queries.
 
+## 🚀 Features
 
+- **Natural Language to SQL:** Convert everyday English questions into SQL queries.
+- **Local LLM Integration:** Uses Qwen3:4B through Ollama without requiring an external LLM API.
+- **Schema-Aware Generation:** Retrieves database schema information to help generate relevant SQL queries.
+- **SQL Execution:** Executes generated queries against an SQLite database.
+- **Read-Only Query Protection:** Uses SQLite authorization to restrict database write operations.
+- **Interactive Chat Interface:** Streamlit-based interface for submitting questions and viewing results.
+- **Query Visualization:** Displays generated SQL queries and database results in tabular format.
+- **Chat History:** Maintains conversation messages during the application session.
 
-\## Project Overview
+## 🛠️ Technology Stack
 
+| Technology            | Purpose                                           |
+| --------------------- | ------------------------------------------------- |
+| Python                | Core programming language                         |
+| Ollama                | Local LLM runtime                                 |
+| Qwen3:4B              | Natural language understanding and SQL generation |
+| SQLite                | Relational database                               |
+| Streamlit             | Interactive web interface                         |
+| Ollama Python Library | Python-to-Ollama communication                    |
 
-
-The objective of this project is to develop a system that allows users to interact with structured databases using natural language instead of manually writing SQL queries.
-
-
-
-The current implementation establishes an OpenAI API connection and creates a sample SQLite database containing customer, product, and order information.
-
-
-
-\*\*Project Status:\*\* Initial development / Prototype.
-
-
-
-\## Current Features
-
-
-
-\- SQLite database creation using Python.
-
-\- Three relational database tables: Customers, Products, and Orders.
-
-\- Sample data insertion.
-
-\- OpenAI API integration.
-
-\- Environment variable management using Python dotenv.
-
-
-
-\## Technology Stack
-
-
-
-| Technology        | Purpose                         |
-
-| ----------------- | ------------------------------- |
-
-| Python            | Core programming language       |
-
-| SQLite            | Relational database             |
-
-| OpenAI API        | LLM integration                 |
-
-| OpenAI Python SDK | API communication               |
-
-| python-dotenv     | Environment variable management |
-
-| Git \& GitHub      | Version control                 |
-
-
-
-\## Project Structure
-
-
+## 🏗️ Project Architecture
 
 ```text
-
-Text-to-SQL/
-
-│
-
-├── database/
-
-│
-
-├── create\_db.py
-
-├── text\_to\_sql.py
-
-├── requirements.txt
-
-├── .env
-
-├── .gitignore
-
-└── README.md
-
+             User
+              |
+              v
+       Streamlit Interface
+              |
+              v
+       Natural Language Input
+              |
+              v
+        Python Backend
+              |
+              v
+       Database Schema
+              |
+              v
+         Ollama API
+              |
+              v
+          Qwen3:4B
+              |
+              v
+        SQL Generation
+              |
+              v
+        SQL Authorization
+              |
+              v
+        SQLite Database
+              |
+              v
+        Query Results
+              |
+              v
+       Streamlit Interface
 ```
 
+## 📁 Project Structure
 
+```text
+Text-to-SQL/
+│
+├── database/
+│   └── company.db
+│
+├── app.py
+├── create_db.py
+├── text_to_sql.py
+│
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
 
-\## Database Schema
+## 💻 Installation and Setup
 
+### 1. Clone the Repository
 
+```bash
+git clone https://github.com/namdevgaikwad/Text-to-SQL.git
 
-The sample database contains three tables:
+cd Text-to-SQL
+```
 
+### 2. Create a Virtual Environment
 
+```bash
+python -m venv venv
+```
 
-\*\*Customers\*\*
+Activate the environment on Windows:
 
+```bash
+venv\Scripts\activate
+```
 
+### 3. Install Dependencies
 
-\- customer\_id
+```bash
+pip install -r requirements.txt
+```
 
-\- customer\_name
+### 4. Install Ollama
 
-\- city
+Download and install Ollama:
 
-\- email
+[https://ollama.com/download](https://ollama.com/download)
 
+### 5. Download the LLM
 
+Pull the Qwen3:4B model:
 
-\*\*Products\*\*
+```bash
+ollama pull qwen3:4b
+```
 
+Verify the installed model:
 
+```bash
+ollama list
+```
 
-\- product\_id
+### 6. Create the Database
 
-\- product\_name
+```bash
+python create_db.py
+```
 
-\- category
+This creates an SQLite database containing three relational tables:
 
-\- price
+- Customers
+- Products
+- Orders
 
+The database is populated with sample records for testing.
 
+### 7. Run the Application
 
-\*\*Orders\*\*
+Start the Streamlit application:
 
+```bash
+streamlit run app.py
+```
 
+Open the local application in your browser:
 
-\- order\_id
+```text
+http://localhost:8501
+```
 
-\- customer\_id
+## 📊 Database Schema
 
-\- product\_id
+The project uses three interconnected tables.
 
-\- quantity
+| Table     | Description                           |
+| --------- | ------------------------------------- |
+| customers | Stores customer information           |
+| products  | Stores product information            |
+| orders    | Stores customer purchase transactions |
 
-\- amount
+### Relationships
 
-\- order\_date
+- Customers → Orders: One-to-Many
+- Products → Orders: One-to-Many
 
+## 💬 Example Queries
 
+Users can ask questions in natural language.
 
-\## Planned Improvements
+| Natural Language Question                    | SQL Operation            |
+| -------------------------------------------- | ------------------------ |
+| Show all customers.                          | SELECT                   |
+| Find customers from Pune.                    | WHERE                    |
+| Show products costing more than 10000.       | Filtering                |
+| Calculate total revenue from orders.         | SUM                      |
+| Show customer names and their order amounts. | JOIN                     |
+| Find the customer who spent the most money.  | JOIN, GROUP BY, ORDER BY |
 
+## 🔒 Security
 
+The application implements SQLite's database authorization mechanism to restrict write operations.
 
-\- \[ ] Implement natural language to SQL generation.
+The current implementation allows read-oriented SQL operations and restricts database modifications through the SQLite authorizer.
 
-\- \[ ] Provide database schema context to the LLM.
+**Note:** This is a foundational security implementation. Production deployments would require additional SQL validation, resource limits and stronger execution controls.
 
-\- \[ ] Execute generated SQL queries.
+## 🔮 Future Improvements
 
-\- \[ ] Add SQL query validation.
+- Self-correcting SQL generation using LLM feedback.
+- Conversation memory for contextual follow-up questions.
+- Improved SQL validation and security.
+- Support for additional database systems.
+- Query performance evaluation.
+- Enhanced user interface and result visualization.
 
-\- \[ ] Implement error handling.
+## 👨‍💻 Author
 
-\- \[ ] Add support for multiple database types.
+**Namdev Gaikwad**
 
-\- \[ ] Develop a Streamlit user interface.
+AI/ML Engineering Student | Exploring Generative AI, LLMs and AI Applications.
 
-\- \[ ] Add automated testing.
+GitHub: [https://github.com/namdevgaikwad](https://github.com/namdevgaikwad)
 
+---
 
-
-\## Author
-
-
-
-\*\*Namdev Gaikwad\*\*
-
-
-
-GitHub: \[https://github.com/namdevgaikwad](https://github.com/namdevgaikwad)
-
-
-
+⭐ If you find this project interesting, consider giving the repository a star!
