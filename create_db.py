@@ -15,6 +15,7 @@ DB_PATH = DB_DIR / "company.db"
 
 # Connect to SQLite database
 conn = sqlite3.connect(str(DB_PATH))
+conn.execute("PRAGMA foreign_keys = ON")
 
 cursor = conn.cursor()
 
