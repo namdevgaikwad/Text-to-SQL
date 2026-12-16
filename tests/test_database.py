@@ -1,11 +1,21 @@
+```python
 import sqlite3
-import os
+from pathlib import Path
+
+# Get project root directory
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Correct database location
+DB_PATH = BASE_DIR / "database" / "company.db"
+
 
 def test_database_exists():
-    assert os.path.exists("company.db")
+    assert DB_PATH.exists(), "Database file does not exist"
+
 
 def test_database_tables():
-    conn = sqlite3.connect("company.db")
+
+    conn = sqlite3.connect(str(DB_PATH))
     cursor = conn.cursor()
 
     cursor.execute(
@@ -19,3 +29,4 @@ def test_database_tables():
     assert "customers" in tables
     assert "products" in tables
     assert "orders" in tables
+```
